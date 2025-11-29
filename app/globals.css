@@ -1,26 +1,168 @@
 @import "tailwindcss";
 
+/* Liquid glass base */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --glass-bg: rgba(10, 10, 20, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.18);
+  --glass-highlight: rgba(255, 255, 255, 0.06);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+html,
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+/* Inky gradient background with blobs */
+body {
+  min-height: 100vh;
+  color: #e5e7eb;
+  background:
+    radial-gradient(circle at 0% -10%, rgba(96, 165, 250, 0.2) 0, transparent 55%),
+    radial-gradient(circle at 120% 10%, rgba(45, 212, 191, 0.18) 0, transparent 60%),
+    radial-gradient(circle at 50% 120%, rgba(236, 72, 153, 0.15) 0, transparent 60%),
+    #020617;
+}
+
+/* Reusable glass surfaces */
+.glass-surface {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.09),
+    rgba(15, 23, 42, 0.85)
+  );
+  background-clip: padding-box;
+  border-radius: 1.5rem;
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    0 18px 45px rgba(0, 0, 0, 0.65),
+    0 0 0 1px rgba(148, 163, 184, 0.1);
+  backdrop-filter: blur(24px);
+}
+
+/* Subtle glow ring */
+.glass-outline {
+  position: relative;
+}
+.glass-outline::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle at 0% 0%,
+    rgba(56, 189, 248, 0.4),
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity 200ms ease-out;
+  pointer-events: none;
+}
+.glass-outline:hover::before {
+  opacity: 0.7;
+}
+
+/* Container helper */
+.app-shell {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 1.25rem 1.25rem 2.5rem;
+}
+
+/* Typography helpers */
+h1,
+h2,
+h3 {
+  letter-spacing: -0.03em;
+}
+
+/* Make prose (PortableText) look good on dark bg */
+.prose.prose-invert {
+  --tw-prose-body: #e5e7eb;
+  --tw-prose-headings: #f9fafb;
+  --tw-prose-links: #93c5fd;
+  --tw-prose-bullets: #64748b;
+}
+/* === Liquid Glass Card Styles === */
+
+@property --card-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: -75deg;
+}
+
+/* Outer border wrapper */
+.liquid-card {
+  position: relative;
+  border-radius: 1.5rem;
+  padding: 1px; /* thickness of the glowing border */
+  background: conic-gradient(
+    from var(--card-angle),
+    rgba(148, 163, 184, 0.08),
+    rgba(96, 165, 250, 0.9),
+    rgba(236, 72, 153, 0.85),
+    rgba(45, 212, 191, 0.85),
+    rgba(148, 163, 184, 0.08)
+  );
+  transition: --card-angle 480ms ease, transform 180ms ease,
+    box-shadow 180ms ease;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.9);
+}
+
+/* Actual glass card */
+.liquid-card-inner {
+  border-radius: inherit;
+  background:
+    radial-gradient(circle at 0% 0%, rgba(255, 255, 255, 0.22), transparent 55%),
+    radial-gradient(circle at 100% 100%, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.95));
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  box-shadow:
+    inset 0 0 0 1px rgba(148, 163, 184, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+/* Hover animation like the button */
+.liquid-card:hover {
+  --card-angle: -125deg;
+  transform: translateY(-2px);
+}
+
+/* === Liquid Glass Panels (for hero + sections) === */
+
+/* === Liquid Glass Panels (for hero + sections + nav + footer) === */
+
+.liquid-panel {
+  position: relative;
+  border-radius: 1.75rem;
+  padding: 1px;
+  background: conic-gradient(
+    from var(--card-angle),
+    rgba(148, 163, 184, 0.1),
+    rgba(96, 165, 250, 0.9),
+    rgba(236, 72, 153, 0.9),
+    rgba(45, 212, 191, 0.9),
+    rgba(148, 163, 184, 0.1)
+  );
+  box-shadow:
+    0 24px 55px rgba(15, 23, 42, 0.9),
+    0 0 0 1px rgba(15, 23, 42, 0.8);
+  transition: --card-angle 600ms ease;
+}
+
+.liquid-panel-inner {
+  border-radius: inherit;
+  background:
+    radial-gradient(circle at 0% 0%, rgba(255, 255, 255, 0.22), transparent 55%),
+    radial-gradient(circle at 100% 100%, rgba(15, 23, 42, 0.96), #020617);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  box-shadow:
+    inset 0 0 0 1px rgba(148, 163, 184, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+/* Optional: very subtle shimmer, no movement */
+.liquid-panel:hover {
+  --card-angle: -120deg;
 }
