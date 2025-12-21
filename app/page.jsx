@@ -20,7 +20,7 @@ const timeline = [
         title: "Camosun College",
         role: "Diploma in Interactive Media Developer",
         period: "Camosun College • Victoria, BC",
-        year: "Graduated YEAR", // ← change YEAR
+        year: "Graduated August 2025", 
         description:
           "Focused on game development, web development, UI/UX, and interactive media.",
       },
